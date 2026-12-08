@@ -60,17 +60,16 @@ def stk_push():
         return jsonify({"success": False, "error": "Invalid Safaricom phone number"}), 400
 
     payload = {
-        "phone": phone,
+        "phoneNumber": phone,
         "amount": amount_val,
         "reference": reference,
-        "idempotencyKey": idempotency_key,
     }
 
     try:
         resp = requests.post(
             f"{ZETUPAY_BASE_URL}/api/v1/payment/stk-push",
             json=payload,
-            headers=_auth_headers(),
+            headers={**_auth_headers(), "Idempotency-Key": idempotency_key},
             timeout=30,
         )
         body = resp.json() if resp.content else {}
@@ -87,7 +86,7 @@ def verify_payment(payment_key: str):
     try:
         resp = requests.get(
             f"{ZETUPAY_BASE_URL}/v1/payments/verify/{payment_key}",
-            headers=_auth_headers(),
+            headers={**_auth_headers(), "Idempotency-Key": idempotency_key},
             timeout=30,
         )
         body = resp.json() if resp.content else {}
