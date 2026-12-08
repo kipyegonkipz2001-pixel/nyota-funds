@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>NYOTA Funds - Unified Application Portal</title>
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Segoe UI",Arial,sans-serif;
+}
+
+body{
+  min-height:100vh;
+  padding:16px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:
+    radial-gradient(circle at 10% 10%, rgba(34,197,94,.35), transparent 28%),
+    radial-gradient(circle at 90% 90%, rgba(59,130,246,.35), transparent 28%),
+    linear-gradient(135deg, #064e3b, #1e40af);
+}
+
+.view{
+  display:none;
+  width:100%;
+}
+
+.view.active{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+/* =========================
+   VIEW 1: PORTAL LANDING
+========================= */
+.portal-container{
+  width:100%;
+  max-width:680px;
+  background:#fff;
+  border-radius:30px;
+  overflow:hidden;
+  box-shadow:0 30px 70px rgba(0,0,0,.28), 0 5px 20px rgba(0,0,0,.08);
+  animation:appear .45s ease;
+}
+
+@keyframes appear{
+  from{opacity:0;transform:translateY(16px) scale(.99);}
+  to{opacity:1;transform:translateY(0) scale(1);}
+}
+
+.portal-header{
+  position:relative;
+  padding:27px 20px;
+  text-align:center;
+  color:#fff;
+  background:linear-gradient(135deg, #087f32, #0e9f46, #2563eb);
+  overflow:hidden;
+}
+
+.portal-header::before{
+  content:"";
+  position:absolute;
+  width:160px;
+  height:160px;
+  border-radius:50%;
+  right:-70px;
+  top:-80px;
+  background:rgba(255,255,255,.10);
+}
+
+.portal-header::after{
+  content:"";
+  position:absolute;
+  width:110px;
+  height:110px;
+  border-radius:50%;
+  left:-50px;
+  bottom:-65px;
+  background:rgba(255,255,255,.08);
+}
+
+.portal-header h1{
+  position:relative;
+  z-index:1;
+  font-size:30px;
+  font-weight:900;
+  letter-spacing:.7px;
+}
+
+.subtitle{
+  position:relative;
+  z-index:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  margin-top:8px;
+  font-size:15px;
+  font-weight:600;
+  opacity:.95;
+}
+
+.line{
+  width:65px;
+  height:2px;
+  border-radius:5px;
+  background:rgba(255,255,255,.8);
+}
+
+.portal-content{
+  padding:32px;
+}
+
+.welcome{
+  text-align:center;
+  margin-bottom:22px;
+}
+
+.welcome h2{
+  color:#087f32;
+  font-size:31px;
+  font-weight:800;
+  margin-bottom:8px;
+}
+
+.welcome h2::before{
+  content:"✦";
+  color:#f5bd00;
+  margin-right:9px;
+}
+
+.welcome h2::after{
+  content:"✦";
+  color:#f5bd00;
+  margin-left:9px;
+}
+
+.welcome p{
+  color:#64748b;
+  font-size:15px;
+  line-height:1.7;
+  max-width:500px;
+  margin:auto;
+}
+
+.highlight-strip{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:8px;
+  margin-bottom:22px;
+}
+
+.pill-badge{
+  background:linear-gradient(135deg,#ecfdf5,#eff6ff);
+  border:1px solid #bbf7d0;
+  color:#087f32;
+  font-size:12px;
+  font-weight:700;
+  padding:6px 12px;
+  border-radius:999px;
+  box-shadow:0 2px 6px rgba(15,23,42,.05);
+}
+
+.notice{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  padding:18px;
+  margin-bottom:24px;
+  border-radius:17px;
+  background:linear-gradient(135deg, #f0fdf4, #ecfdf5);
+  border:1px solid #bbf7d0;
+  border-left:5px solid #16a34a;
+  box-shadow:0 6px 18px rgba(22,163,74,.07);
+}
+
+.notice-icon{
+  width:52px;
+  height:52px;
+  min-width:52px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:15px;
+  background:#dcfce7;
+  font-size:25px;
+}
+
+.notice h3{
+  color:#087f32;
+  font-size:17px;
+  margin-bottom:4px;
+}
+
+.notice p{
+  color:#526174;
+  font-size:13px;
+  line-height:1.5;
+}
+
+.steps{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  margin-bottom:26px;
+}
+
+.step{
+  display:flex;
+  align-items:center;
+  gap:13px;
+  padding:14px;
+  border-radius:17px;
+  background:#fff;
+  border:1px solid #e2e8f0;
+  box-shadow:0 5px 15px rgba(15,23,42,.05);
+  transition:.25s ease;
+}
+
+.step:hover{
+  transform:translateY(-2px);
+  box-shadow:0 10px 25px rgba(15,23,42,.09);
+  border-color:#a7f3d0;
+}
+
+.number{
+  width:45px;
+  height:45px;
+  min-width:45px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:14px;
+  color:#fff;
+  font-size:18px;
+  font-weight:800;
+  box-shadow:0 5px 12px rgba(0,0,0,.12);
+}
+
+.green{background:linear-gradient(135deg, #16a34a, #15803d);}
+.blue{background:linear-gradient(135deg, #2563eb, #1d4ed8);}
+.yellow{background:linear-gradient(135deg, #f59e0b, #d97706);}
+
+.step-icon{
+  width:45px;
+  min-width:45px;
+  text-align:center;
+  font-size:27px;
+}
+
+.step-text{
+  flex:1;
+  color:#1e293b;
+  font-size:14px;
+  font-weight:650;
+  line-height:1.45;
+}
+
+.arrow{
+  width:34px;
+  height:34px;
+  min-width:34px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:50%;
+  font-size:25px;
+}
+
+.arrow-green{color:#15803d;background:#ecfdf5;}
+.arrow-blue{color:#2563eb;background:#eff6ff;}
+.arrow-yellow{color:#d97706;background:#fffbeb;}
+
+.start{
+  position:relative;
+  width:100%;
+  padding:18px;
+  border:none;
+  border-radius:16px;
+  color:#fff;
+  background:linear-gradient(135deg, #16a34a, #087f32);
+  font-size:18px;
+  font-weight:800;
+  cursor:pointer;
+  box-shadow:0 12px 25px rgba(22,163,74,.25);
+  transition:.25s ease;
+  overflow:hidden;
+}
+
+.start:hover{
+  transform:translateY(-2px);
+  box-shadow:0 16px 30px rgba(22,163,74,.32);
+}
+
+.portal-footer{
+  padding:17px;
+  text-align:center;
+  background:#f8fafc;
+  border-top:1px solid #e2e8f0;
+  color:#64748b;
+  font-size:12px;
+}
+
+.portal-footer strong{color:#087f32;}
+
+/* =========================
+   VIEWS 2, 3, 4 & 5: CARD FLOW
+========================= */
+.card{
+  width:100%;
+  max-width:430px;
+  background:#fff;
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:0 12px 28px rgba(0,0,0,.22);
+  animation:appear .35s ease;
+}
+
+.card-header{
+  background:linear-gradient(135deg, #0B7A2F, #2563EB);
+  color:#fff;
+  text-align:center;
+  padding:22px 16px;
+}
+
+.card-header h1,
+.card-header h2{
+  font-size:24px;
+  font-weight:800;
+  margin-bottom:5px;
+}
+
+.card-header p{
+  font-size:14px;
+  opacity:.96;
+  line-height:1.4;
+}
+
+.progress{
+  height:6px;
+  background:rgba(255,255,255,.25);
+  margin-top:12px;
+  border-radius:8px;
+  overflow:hidden;
+}
+
+.progress span{
+  display:block;
+  height:100%;
+  background:#fff;
+}
+
+.card-content{
+  padding:18px;
+}
+
+.field{
+  margin-bottom:15px;
+}
+
+.field label.form-label{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:7px;
+  font-size:15px;
+  font-weight:700;
+  color:#1F2937;
+}
+
+.field-icon{
+  font-size:20px;
+  width:28px;
+  text-align:center;
+}
+
+input, select{
+  width:100%;
+  padding:13px;
+  font-size:16px;
+  border:1.5px solid #D1D5DB;
+  border-radius:12px;
+  background:#fff;
+}
+
+input:focus, select:focus{
+  outline:none;
+  border-color:#2563EB;
+  box-shadow:0 0 0 3px rgba(37,99,235,.12);
+}
+
+.section-title{
+  font-size:20px;
+  font-weight:800;
+  color:#0B7A2F;
+  margin-bottom:6px;
+}
+
+.section-sub{
+  font-size:13px;
+  color:#64748b;
+  margin-bottom:16px;
+}
+
+.purpose-option{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:13px;
+  border:2px solid #E5E7EB;
+  border-radius:12px;
+  margin-bottom:10px;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.purpose-option:hover{
+  border-color:#2563EB;
+  background:#F8FAFF;
+}
+
+.purpose-option input{
+  display:none;
+}
+
+.purpose-option.active{
+  border-color:#2563EB;
+  background:#EFF6FF;
+}
+
+.p-icon{
+  font-size:24px;
+  width:32px;
+  text-align:center;
+}
+
+.p-text{
+  flex:1;
+}
+
+.p-text h3{
+  font-size:15px;
+  color:#111827;
+  margin-bottom:2px;
+}
+
+.p-text p{
+  font-size:12px;
+  color:#6B7280;
+  line-height:1.35;
+}
+
+.check-circle{
+  width:22px;
+  height:22px;
+  border:2px solid #C7C7C7;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:13px;
+  font-weight:bold;
+  color:#fff;
+  background:#fff;
+}
+
+.purpose-option.active .check-circle,
+.amount-option.active .check-circle{
+  background:#16A34A;
+  border-color:#16A34A;
+}
+
+.purpose-option.active .check-circle::after,
+.amount-option.active .check-circle::after{
+  content:"✓";
+}
+
+.selected-box{
+  margin-top:12px;
+  padding:12px;
+  border-radius:10px;
+  background:#F3F4F6;
+  font-size:14px;
+  font-weight:700;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+}
+
+.amount-option{
+  position:relative;
+  height:72px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:2px solid #E5E7EB;
+  border-radius:12px;
+  cursor:pointer;
+  background:#fff;
+  transition:.2s;
+}
+
+.amount-option:hover{
+  border-color:#16A34A;
+  background:#F8FFFA;
+}
+
+.amount-option input{
+  display:none;
+}
+
+.amount-option.active{
+  border-color:#16A34A;
+  background:#F8FFFA;
+}
+
+.amount-option .check-circle{
+  position:absolute;
+  top:6px;
+  right:6px;
+  width:20px;
+  height:20px;
+}
+
+.amount-val{
+  font-size:18px;
+  font-weight:900;
+  color:#374151;
+}
+
+.full-width{
+  grid-column:1 / -1;
+}
+
+.summary{
+  margin-top:12px;
+  padding:12px;
+  background:#F9FAFB;
+  border:1px solid #E5E7EB;
+  border-radius:10px;
+}
+
+.summary p{
+  font-size:14px;
+  margin-bottom:5px;
+  color:#1f2937;
+}
+
+.btn-primary{
+  width:100%;
+  padding:14px;
+  margin-top:12px;
+  border:none;
+  border-radius:12px;
+  background:linear-gradient(135deg, #16A34A, #0B7A2F);
+  color:#fff;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.btn-blue{
+  background:linear-gradient(135deg, #2563EB, #1D4ED8);
+}
+
+.btn-secondary{
+  width:100%;
+  padding:11px;
+  margin-top:8px;
+  border:1.5px solid #D1D5DB;
+  border-radius:12px;
+  background:#fff;
+  color:#374151;
+  font-size:14px;
+  font-weight:600;
+  cursor:pointer;
+}
+
+#stkStatus{
+  margin-top:12px;
+  font-size:13px;
+  line-height:1.45;
+  color:#1e293b;
+  word-break:break-word;
+}
+
+.card-footer{
+  text-align:center;
+  padding:14px;
+  font-size:13px;
+  font-weight:700;
+  color:#0B7A2F;
+  background:#F8FAFC;
+  border-top:1px solid #e2e8f0;
+}
+
+@media(max-width:600px){
+  .portal-content{padding:19px 14px;}
+  .portal-header h1{font-size:23px;}
+  .welcome h2{font-size:25px;}
+}
+</style>
+</head>
+<body>
+
+<!-- VIEW 1: PORTAL -->
+<section id="view-portal" class="view active">
+  <div class="portal-container">
+    <div class="portal-header">
+      <h1>NYOTA APPLICATION</h1>
+      <div class="subtitle">
+        <span class="line"></span>
+        <span>Application Portal</span>
+        <span class="line"></span>
+      </div>
+    </div>
+
+    <div class="portal-content">
+      <div class="welcome">
+        <h2>Welcome</h2>
+        <p>Complete the application by providing your information and reviewing your application details.</p>
+      </div>
+
+      <div class="highlight-strip">
+        <span class="pill-badge">⚡ Fast Online Application</span>
+        <span class="pill-badge">Youth &amp; Enterprise Support</span>
+        <span class="pill-badge">💳 Limits up to Ksh 150,000</span>
+      </div>
+
+      <div class="notice">
+        <div class="notice-icon">📋</div>
+        <div>
+          <h3>Before You Start</h3>
+          <p>Please make sure your personal information is correct before beginning the application.</p>
+        </div>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="number green">1</div>
+          <div class="step-icon">👤</div>
+          <div class="step-text">Enter your personal information</div>
+          <div class="arrow arrow-green">›</div>
+        </div>
+        <div class="step">
+          <div class="number blue">2</div>
+          <div class="step-icon">📝</div>
+          <div class="step-text">Review your application and select the purpose of the funds</div>
+          <div class="arrow arrow-blue">›</div>
+        </div>
+        <div class="step">
+          <div class="number yellow">3</div>
+          <div class="step-icon">💰</div>
+          <div class="step-text">Select the amount requested</div>
+          <div class="arrow arrow-yellow">›</div>
+        </div>
+      </div>
+
+      <button class="start" type="button" onclick="goToView('step1')">
+        🚀 &nbsp; Apply Now for NYOTA &nbsp; →
+      </button>
+    </div>
+
+    <div class="portal-footer">
+      🔒 &nbsp; <strong>Secure</strong> Application Portal
+    </div>
+  </div>
+</section>
+
+<!-- VIEW 2: STEP 1 PERSONAL INFO (PAGE 2 IN FLOW) -->
+<section id="view-step1" class="view">
+  <div class="card">
+    <div class="card-header">
+      <h1>NYOTA FUND KENYA</h1>
+      <p>Phase 2 Application - Step 1</p>
+      <div class="progress"><span style="width:25%"></span></div>
+    </div>
+
+    <div class="card-content">
+      <form id="step1Form">
+        <div class="field">
+          <label class="form-label"><span class="field-icon">👤</span>Full Name *</label>
+          <input type="text" name="fullname" id="s1_fullname" placeholder="Jane Wanjiku Kamau" required>
+        </div>
+
+        <div class="field">
+          <label class="form-label"><span class="field-icon">📞</span>Phone Number *</label>
+          <input type="tel" name="phone" id="s1_phone" placeholder="0712345678" required>
+        </div>
+
+        <div class="field">
+          <label class="form-label"><span class="field-icon">🪪</span>ID Number *</label>
+          <input type="text" name="id_number" id="s1_id" placeholder="12345678" inputmode="numeric" required>
+        </div>
+
+        <div class="field">
+          <label class="form-label"><span class="field-icon">💼</span>Occupation *</label>
+          <select name="occupation" id="s1_occupation" required>
+            <option value="">Select Occupation</option>
+            <option>Student</option>
+            <option>Business Owner</option>
+            <option>Self Employed</option>
+            <option>Employed</option>
+            <option>Farmer</option>
+            <option>Teacher</option>
+            <option>Doctor</option>
+            <option>Nurse</option>
+            <option>Engineer</option>
+            <option>Software Developer</option>
+            <option>Accountant</option>
+            <option>Lawyer</option>
+            <option>Driver</option>
+            <option>Mechanic</option>
+            <option>Electrician</option>
+            <option>Plumber</option>
+            <option>Carpenter</option>
+            <option>Welder</option>
+            <option>Tailor</option>
+            <option>Hairdresser / Barber</option>
+            <option>Trader</option>
+            <option>Salesperson</option>
+            <option>Hotel Attendant</option>
+            <option>Chef / Cook</option>
+            <option>Security Guard</option>
+            <option>Police Officer</option>
+            <option>Military Officer</option>
+            <option>Journalist</option>
+            <option>Graphic Designer</option>
+            <option>Photographer</option>
+            <option>Freelancer</option>
+            <option>Content Creator</option>
+            <option>Casual Worker</option>
+            <option>Unemployed</option>
+            <option>Retired</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label class="form-label"><span class="field-icon">🌍</span>County *</label>
+          <select name="county" id="s1_county" required>
+            <option value="">Select County</option>
+            <option>Baringo</option><option>Bomet</option><option>Bungoma</option><option>Busia</option>
+            <option>Elgeyo-Marakwet</option><option>Embu</option><option>Garissa</option><option>Homa Bay</option>
+            <option>Isiolo</option><option>Kajiado</option><option>Kakamega</option><option>Kericho</option>
+            <option>Kiambu</option><option>Kilifi</option><option>Kirinyaga</option><option>Kisii</option>
+            <option>Kisumu</option><option>Kitui</option><option>Kwale</option><option>Laikipia</option>
+            <option>Lamu</option><option>Machakos</option><option>Makueni</option><option>Mandera</option>
+            <option>Marsabit</option><option>Meru</option><option>Migori</option><option>Mombasa</option>
+            <option>Murang'a</option><option>Nairobi</option><option>Nakuru</option><option>Nandi</option>
+            <option>Narok</option><option>Nyamira</option><option>Nyandarua</option><option>Nyeri</option>
+            <option>Samburu</option><option>Siaya</option><option>Taita Taveta</option><option>Tana River</option>
+            <option>Tharaka-Nithi</option><option>Trans Nzoia</option><option>Turkana</option><option>Uasin Gishu</option>
+            <option>Vihiga</option><option>Wajir</option><option>West Pokot</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn-primary btn-blue">Continue to Step 2 →</button>
+        <button type="button" class="btn-secondary" onclick="goToView('portal')">← Back to Portal</button>
+      </form>
+    </div>
+
+    <div class="card-footer">NYOTA FUND KENYA</div>
+  </div>
+</section>
+
+<!-- VIEW 3: STEP 2 PURPOSE -->
+<section id="view-step2" class="view">
+  <div class="card">
+    <div class="card-header">
+      <h1>NYOTA FUND KENYA</h1>
+      <p>Phase 2 Application - Step 2</p>
+      <div class="progress"><span style="width:50%"></span></div>
+    </div>
+
+    <div class="card-content">
+      <div class="section-title">💰 Purpose of Funds</div>
+      <p class="section-sub">Select the main purpose for which the funds will be used.</p>
+
+      <form id="step2Form">
+        <label class="purpose-option">
+          <input type="radio" name="purpose" value="Business" required>
+          <div class="p-icon">🏪</div>
+          <div class="p-text"><h3>Business</h3><p>Starting, expanding, or supporting a business.</p></div>
+          <div class="check-circle"></div>
+        </label>
+
+        <label class="purpose-option">
+          <input type="radio" name="purpose" value="Education">
+          <div class="p-icon">🎓</div>
+          <div class="p-text"><h3>Education</h3><p>School fees, training, or education expenses.</p></div>
+          <div class="check-circle"></div>
+        </label>
+
+        <label class="purpose-option">
+          <input type="radio" name="purpose" value="Agriculture">
+          <div class="p-icon">🌱</div>
+          <div class="p-text"><h3>Agriculture</h3><p>Farming, livestock, or agricultural activities.</p></div>
+          <div class="check-circle"></div>
+        </label>
+
+        <label class="purpose-option">
+          <input type="radio" name="purpose" value="Medical Expenses">
+          <div class="p-icon">🏥</div>
+          <div class="p-text"><h3>Medical Expenses</h3><p>Healthcare, treatment, or medication expenses.</p></div>
+          <div class="check-circle"></div>
+        </label>
+
+        <label class="purpose-option">
+          <input type="radio" name="purpose" value="Housing">
+          <div class="p-icon">🏠</div>
+          <div class="p-text"><h3>Housing</h3><p>Rent, accommodation, or housing improvements.</p></div>
+          <div class="check-circle"></div>
+        </label>
+
+        <label class="purpose-option">
+          <input type="radio" name="purpose" value="Emergency Expenses">
+          <div class="p-icon">🚨</div>
+          <div class="p-text"><h3>Emergency Expenses</h3><p>Unexpected or urgent financial needs.</p></div>
+          <div class="check-circle"></div>
+        </label>
+
+        <label class="purpose-option">
+          <input type="radio" name="purpose" value="Household Needs">
+          <div class="p-icon">🏡</div>
+          <div class="p-text"><h3>Household Needs</h3><p>General household and family expenses.</p></div>
+          <div class="check-circle"></div>
+        </label>
+
+        <label class="purpose-option">
+          <input type="radio" name="purpose" value="Debt Repayment">
+          <div class="p-icon">💳</div>
+          <div class="p-text"><h3>Debt Repayment</h3><p>Repayment of existing financial obligations.</p></div>
+          <div class="check-circle"></div>
+        </label>
+
+        <div class="selected-box">
+          Selected Purpose: <span id="selectedPurpose">None</span>
+        </div>
+
+        <button type="submit" class="btn-primary btn-blue">Continue to Step 3 →</button>
+        <button type="button" class="btn-secondary" onclick="goToView('step1')">← Back to Step 1</button>
+      </form>
+    </div>
+
+    <div class="card-footer">NYOTA FUND KENYA</div>
+  </div>
+</section>
+
+<!-- VIEW 4: STEP 3 AMOUNT -->
+<section id="view-step3" class="view">
+  <div class="card">
+    <div class="card-header">
+      <h2>🎉 Congratulations</h2>
+      <p><strong id="applicantName">Kipngetich Isaac</strong></p>
+      <p>You're eligible for NYOTA Funds Limits. Kindly choose the amount you want and pay the processing fee to continue.</p>
+      <div class="progress"><span style="width:75%"></span></div>
+    </div>
+
+    <div class="card-content">
+      <div class="section-title" style="text-align:center;font-size:18px;margin-bottom:10px;">
+        💰 Select Your NYOTA Fund Amount
+      </div>
+
+      <div class="grid">
+        <label class="amount-option"><input type="radio" name="amount" value="22000" data-fee="350"><span class="check-circle"></span><span class="amount-val">Ksh 22,000</span></label>
+        <label class="amount-option"><input type="radio" name="amount" value="30000" data-fee="450"><span class="check-circle"></span><span class="amount-val">Ksh 30,000</span></label>
+        <label class="amount-option"><input type="radio" name="amount" value="40000" data-fee="550"><span class="check-circle"></span><span class="amount-val">Ksh 40,000</span></label>
+        <label class="amount-option"><input type="radio" name="amount" value="50000" data-fee="650"><span class="check-circle"></span><span class="amount-val">Ksh 50,000</span></label>
+        <label class="amount-option"><input type="radio" name="amount" value="65000" data-fee="800"><span class="check-circle"></span><span class="amount-val">Ksh 65,000</span></label>
+        <label class="amount-option"><input type="radio" name="amount" value="75000" data-fee="910"><span class="check-circle"></span><span class="amount-val">Ksh 75,000</span></label>
+        <label class="amount-option"><input type="radio" name="amount" value="85000" data-fee="1050"><span class="check-circle"></span><span class="amount-val">Ksh 85,000</span></label>
+        <label class="amount-option"><input type="radio" name="amount" value="110000" data-fee="1200"><span class="check-circle"></span><span class="amount-val">Ksh 110,000</span></label>
+        <label class="amount-option full-width"><input type="radio" name="amount" value="150000" data-fee="1500"><span class="check-circle"></span><span class="amount-val">Ksh 150,000</span></label>
+      </div>
+
+      <div class="summary">
+        <p><strong>💵 Amount Selected:</strong> <span id="selected">Ksh ---</span></p>
+        <p><strong>🧾 Processing Fee:</strong> <span id="fee">Ksh ---</span></p>
+        <p id="feeHint" style="margin-top:6px;color:#6B7280;">👆 Select an amount to see the processing fee.</p>
+      </div>
+
+      <button id="continueToPaymentBtn" type="button" class="btn-primary">➡️ Continue to Payment</button>
+      <button type="button" class="btn-secondary" onclick="goToView('step2')">← Back to Step 2</button>
+    </div>
+
+    <div class="card-footer">🌟 NYOTA Funds Application</div>
+  </div>
+</section>
+
+<!-- VIEW 5: STK PUSH PAYMENT -->
+<section id="view-payment" class="view">
+  <div class="card">
+    <div class="card-header">
+      <h2>M-Pesa STK Push</h2>
+      <p>Complete your processing fee payment</p>
+      <div class="progress"><span style="width:100%"></span></div>
+    </div>
+
+    <div class="card-content">
+      <div class="summary">
+        <p><strong>Applicant:</strong> <span id="payName">-</span></p>
+        <p><strong>Purpose:</strong> <span id="payPurpose">-</span></p>
+        <p><strong>Selected Amount:</strong> Ksh <span id="payLimit">0</span></p>
+        <p><strong>Processing Fee:</strong> Ksh <span id="payFee">0</span></p>
+      </div>
+
+      <div class="field" style="margin-top:12px;">
+        <label class="form-label" for="mpesaPhone">M-Pesa Phone Number</label>
+        <input type="tel" id="mpesaPhone" placeholder="0712345678 or 254712345678" required>
+      </div>
+
+      <button id="sendStkBtn" type="button" class="btn-primary">Send STK Push</button>
+      <button type="button" class="btn-secondary" onclick="goToView('step3')">← Change Amount</button>
+      <div id="stkStatus"></div>
+    </div>
+
+    <div class="card-footer">🔒 Secure M-Pesa Checkout</div>
+  </div>
+</section>
+
+<script>
+const views = {
+  portal: document.getElementById("view-portal"),
+  step1: document.getElementById("view-step1"),
+  step2: document.getElementById("view-step2"),
+  step3: document.getElementById("view-step3"),
+  payment: document.getElementById("view-payment")
+};
+
+function goToView(name) {
+  Object.values(views).forEach(v => v.classList.remove("active"));
+  (views[name] || views.portal).classList.add("active");
+  window.location.hash = name;
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  syncViews();
+}
+
+// Step 1 logic
+const step1Form = document.getElementById("step1Form");
+if (localStorage.getItem("fullname")) document.getElementById("s1_fullname").value = localStorage.getItem("fullname");
+if (localStorage.getItem("phone")) document.getElementById("s1_phone").value = localStorage.getItem("phone");
+if (localStorage.getItem("id_number")) document.getElementById("s1_id").value = localStorage.getItem("id_number");
+if (localStorage.getItem("occupation")) document.getElementById("s1_occupation").value = localStorage.getItem("occupation");
+if (localStorage.getItem("county")) document.getElementById("s1_county").value = localStorage.getItem("county");
+
+step1Form.addEventListener("submit", function(e) {
+  e.preventDefault();
+  localStorage.setItem("fullname", this.fullname.value);
+  localStorage.setItem("fullName", this.fullname.value);
+  localStorage.setItem("phone", this.phone.value);
+  localStorage.setItem("id_number", this.id_number.value);
+  localStorage.setItem("occupation", this.occupation.value);
+  localStorage.setItem("county", this.county.value);
+  goToView("step2");
+});
+
+// Step 2 logic
+const purposeRadios = document.querySelectorAll('input[name="purpose"]');
+const selectedPurposeEl = document.getElementById("selectedPurpose");
+
+purposeRadios.forEach(radio => {
+  radio.addEventListener("change", function() {
+    document.querySelectorAll(".purpose-option").forEach(card => card.classList.remove("active"));
+    this.closest(".purpose-option").classList.add("active");
+    selectedPurposeEl.textContent = this.value;
+  });
+});
+
+document.getElementById("step2Form").addEventListener("submit", function(e) {
+  e.preventDefault();
+  const selected = document.querySelector('input[name="purpose"]:checked');
+  if (!selected) {
+    alert("Please select the purpose of the funds.");
+    return;
+  }
+  localStorage.setItem("purpose", selected.value);
+  goToView("step3");
+});
+
+// Step 3 logic
+const amountRadios = document.querySelectorAll('input[name="amount"]');
+let selectedAmt = "";
+let selectedFee = "";
+
+function updateAmountSummary(amt, fee) {
+  document.getElementById("selected").textContent = "Ksh " + Number(amt).toLocaleString();
+  document.getElementById("fee").textContent = "Ksh " + Number(fee).toLocaleString();
+  document.getElementById("feeHint").textContent = "Processing fee applies to your selected limit.";
+}
+
+amountRadios.forEach(radio => {
+  radio.addEventListener("change", function() {
+    document.querySelectorAll(".amount-option").forEach(opt => opt.classList.remove("active"));
+    this.closest(".amount-option").classList.add("active");
+    selectedAmt = this.value;
+    selectedFee = this.dataset.fee;
+    updateAmountSummary(selectedAmt, selectedFee);
+    localStorage.setItem("selectedAmount", selectedAmt);
+    localStorage.setItem("processingFee", selectedFee);
+  });
+});
+
+const savedAmt = localStorage.getItem("selectedAmount");
+if (savedAmt) {
+  const savedRadio = document.querySelector(`input[name="amount"][value="${savedAmt}"]`);
+  if (savedRadio) {
+    savedRadio.checked = true;
+    savedRadio.closest(".amount-option").classList.add("active");
+    selectedAmt = savedRadio.value;
+    selectedFee = savedRadio.dataset.fee;
+    updateAmountSummary(selectedAmt, selectedFee);
+  }
+}
+
+document.getElementById("continueToPaymentBtn").addEventListener("click", () => {
+  if (!selectedAmt) {
+    alert("Please select an amount.");
+    return;
+  }
+  localStorage.setItem("selectedAmount", selectedAmt);
+  localStorage.setItem("processingFee", selectedFee);
+  localStorage.setItem("loanAmount", selectedAmt);
+  localStorage.setItem("requestedAmount", selectedAmt);
+  goToView("payment");
+});
+
+// Sync values across views
+function syncViews() {
+  const name = localStorage.getItem("fullName") || localStorage.getItem("fullname") || "Kipngetich Isaac";
+  const purpose = localStorage.getItem("purpose") || "Not selected";
+  const amt = localStorage.getItem("selectedAmount") || "0";
+  const fee = localStorage.getItem("processingFee") || "0";
+  const phone = localStorage.getItem("phone") || "";
+
+  document.getElementById("applicantName").textContent = name;
+  document.getElementById("payName").textContent = name;
+  document.getElementById("payPurpose").textContent = purpose;
+  document.getElementById("payLimit").textContent = Number(amt).toLocaleString();
+  document.getElementById("payFee").textContent = Number(fee).toLocaleString();
+  if (!document.getElementById("mpesaPhone").value && phone) {
+    document.getElementById("mpesaPhone").value = phone;
+  }
+}
+
+function formatKenyaPhone(raw) {
+  const digits = String(raw || "").replace(/\D/g, "");
+  if (digits.startsWith("254") && digits.length === 12) return digits;
+  if (digits.startsWith("0") && digits.length === 10) return "254" + digits.slice(1);
+  if ((digits.startsWith("7") || digits.startsWith("1")) && digits.length === 9) return "254" + digits;
+  return null;
+}
+
+// STK Push handler (requires backend server at /api/stk-push)
+document.getElementById("sendStkBtn").addEventListener("click", async () => {
+  const statusEl = document.getElementById("stkStatus");
+  const btn = document.getElementById("sendStkBtn");
+  const phone = formatKenyaPhone(document.getElementById("mpesaPhone").value);
+  const amount = Math.round(Number(localStorage.getItem("processingFee") || 0));
+
+  if (!phone) {
+    statusEl.textContent = "Enter a valid Safaricom number (e.g., 0712345678).";
+    return;
+  }
+  if (!amount || amount < 1) {
+    statusEl.textContent = "No processing fee found. Select an amount first.";
+    return;
+  }
+
+  btn.disabled = true;
+  statusEl.textContent = "Sending STK Push prompt...";
+
+  try {
+    const res = await fetch("/api/stk-push", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        phone,
+        amount,
+        accountReference: "NYOTA-FEE",
+        transactionDesc: "Processing Fee"
+      })
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || "STK Push failed");
+
+    statusEl.textContent = `STK Push sent to ${phone}. Enter your M-Pesa PIN to complete payment. (Ref: ${data.CheckoutRequestID || "pending"})`;
+  } catch (err) {
+    statusEl.textContent = "Error: " + err.message;
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+// Restore view from URL hash on reload
+const initialHash = window.location.hash.replace("#", "");
+if (views[initialHash]) {
+  goToView(initialHash);
+} else {
+  syncViews();
+}
+</script>
+</body>
+</html>
