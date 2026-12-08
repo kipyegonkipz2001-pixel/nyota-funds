@@ -7,7 +7,7 @@ app = Flask(__name__, static_folder=".", static_url_path="")
 
 ZETUPAY_SECRET_KEY = os.getenv("ZETUPAY_SECRET_KEY", "").strip()
 ZETUPAY_PUBLISHABLE_KEY = os.getenv("ZETUPAY_PUBLISHABLE_KEY", "").strip()
-ZETUPAY_BASE_URL = os.getenv("ZETUPAY_BASE_URL", "https://api.zetupay.com").rstrip("/")
+ZETUPAY_BASE_URL = os.getenv("ZETUPAY_BASE_URL", "https://pay.zetupay.co.ke").rstrip("/")
 
 
 def _auth_headers():
@@ -68,7 +68,7 @@ def stk_push():
 
     try:
         resp = requests.post(
-            f"{ZETUPAY_BASE_URL}/v1/payments/stk-push",
+            f"{ZETUPAY_BASE_URL}/api/v1/payment/stk-push",
             json=payload,
             headers=_auth_headers(),
             timeout=30,
